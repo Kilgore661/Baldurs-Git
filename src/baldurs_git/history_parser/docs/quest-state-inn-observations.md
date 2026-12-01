@@ -11,7 +11,7 @@ This note records three comparisons from an informal play session on 25 November
 | `KF, AS, Roland.lsv` | 12:24:35 | 384 |
 | `AutoSave_75.lsv` | 12:45:48 | 385 |
 
-The comparisons use the decoded `Journal` region in `Globals.lsf`. Each step was compared both with and without its enclosing `ObjectiveID`, retaining the progress map key and step ID in both comparisons. That distinguishes a newly observed step from an existing step now stored under a different objective. The table follows the embedded save times. [Probe findings and decoder setup](quest-state-findings.md)
+The comparisons use the decoded `Journal` region in `Globals.lsf`. Each step was compared both with and without its enclosing `ObjectiveID`, retaining the progress map key and step ID in both comparisons. That distinguishes a newly observed step from an existing step now stored under a different objective. The table follows the embedded save times. [Probe findings and decoder setup](../../save_state/docs/quest-state-findings.md)
 
 ## Dead End to the first manual save
 

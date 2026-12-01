@@ -1,4 +1,4 @@
-"""Inspect one BG3 checkpoint with LSLib and print a JSON report."""
+"""Inspect one BG3 save with LSLib and print a JSON report."""
 
 import argparse
 from collections import Counter

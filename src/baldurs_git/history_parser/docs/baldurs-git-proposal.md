@@ -104,7 +104,7 @@ The availability, consistency and precise semantics of these fields must be vali
 
 Additional game-state information may include character progression, quest states, story flags, inventory, companion relationships and world state.
 
-The [QuestState investigation](quest-state-proposal.md) is the first work within this phase. It extends the existing probe to inspect the decoded journal, tests a provisional model on a small sample of Aelwen’s saves, and records what the fields mean or leave unresolved.
+The [QuestState investigation](../../save_state/docs/quest-state-proposal.md) is the first work within this phase. It extends the existing probe to inspect the decoded journal, tests a provisional model on a small sample of Aelwen’s saves, and records what the fields mean or leave unresolved.
 
 ### 5.3 Campaign Identification
 

@@ -8,7 +8,7 @@ from subprocess import TimeoutExpired
 from time import perf_counter
 from xml.etree.ElementTree import ParseError
 
-from .probe_save import DEFAULT_DIVINE, DEFAULT_LSLIB_RELEASE, inspect_save
+from ..save_state.probe_save import DEFAULT_DIVINE, DEFAULT_LSLIB_RELEASE, inspect_save
 
 
 DEFAULT_SAVE_ROOT = (

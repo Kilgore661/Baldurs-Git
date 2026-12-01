@@ -24,10 +24,10 @@ Larian documents that a quest can have objectives and named steps, and that acce
 
 ## Reproducing the inspection
 
-Run the probe from the workspace root with the path to a save. It uses LSLib `1.20.4` from `.tools/lslib/1.20.4/Packed/Tools/Divine.exe` by default. For a fresh checkout, unpack that upstream release at this location or pass `--divine` and `--lslib-release` for an existing installation. The JSON report includes the release label, the save’s full SHA-256, and the journal under `Globals.lsf.quest_state`.
+After [setting up the probes](../../../../README.md#running-the-probes), run the command from the workspace root with the path to a save. It uses LSLib `1.20.4` from `.tools/lslib/1.20.4/Packed/Tools/Divine.exe` by default. For a fresh checkout, unpack that upstream release at this location or pass `--divine` and `--lslib-release` for an existing installation. The JSON report includes the release label, the save’s full SHA-256, and the journal under `Globals.lsf.quest_state`.
 
 ```powershell
-python -m src.analysis.history.probe_save 'C:\path\to\Dead End.lsv'
+python -m baldurs_git.save_state.probe_save 'C:\path\to\Dead End.lsv'
 ```
 
 The save checksums below follow the table order.

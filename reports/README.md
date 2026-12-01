@@ -1,0 +1,8 @@
+# Generated reports
+
+The [History Parser bulk probe](../src/baldurs_git/history_parser/README.md) can write these CSVs here with `--output-dir reports`:
+
+- `quest-state-saves.csv` contains one row per save with metadata, quest counts, and diagnostics.
+- `quest-state-steps.csv` contains one row per unlocked quest step per save.
+
+Git ignores the generated CSVs.

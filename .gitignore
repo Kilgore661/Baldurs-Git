@@ -1,4 +1,6 @@
 __pycache__/
+*.egg-info/
 /.tools/lslib/
 /quest-state-saves.csv
 /quest-state-steps.csv
+/reports/*.csv

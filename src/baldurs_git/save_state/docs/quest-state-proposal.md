@@ -1,6 +1,6 @@
 # BG3 QuestState Investigation Proposal
 
-This is the first save format investigation in the [Baldur’s Git proposal](baldurs-git-proposal.md). It will establish what Baldur’s Gate 3 saves record about quest progress and how precisely we can interpret those records. The first outputs are an extension to the existing read-only probe and a short findings note. Grouping checkpoints or testing ancestry can follow if the recorded state supports it.
+This is the first save format investigation in the [original history proposal](../../history_parser/docs/baldurs-git-proposal.md). It will establish what Baldur’s Gate 3 saves record about quest progress and how precisely we can interpret those records. The first outputs are an extension to the existing read-only probe and a short findings note. Grouping checkpoints or testing ancestry can follow if the recorded state supports it.
 
 ## What we know so far
 
