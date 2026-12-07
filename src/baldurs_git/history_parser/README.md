@@ -1,6 +1,6 @@
 # History Parser
 
-History Parser explores how saves in a playthrough relate, including where a player may have reloaded an earlier checkpoint and taken another path. The current probe scans a save directory and writes two CSVs for comparing quest progress. Reconstructing branches is proposed work.
+History Parser explores how saves in a playthrough relate. The current probe writes CSVs for comparing quest progress, and the [SQL examples](../../../examples/README.md) compare parsed snapshots already in MySQL. The next requirement is [reconstructing a forest of save trees](docs/save-forest-requirement.md), one tree per fresh game.
 
 After [setting up the probes](../../../README.md#running-the-probes), run from the repository root:
 

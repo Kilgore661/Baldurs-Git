@@ -1,6 +1,11 @@
 __pycache__/
 *.egg-info/
 /.tools/lslib/
+/.tools/inventory-check-7f213c/
+/.tools/inventory-check-7f213c-deps/
+*.[lL][sS][vV]
+*.mylogin.cnf
 /quest-state-saves.csv
 /quest-state-steps.csv
 /reports/*.csv
+/reports/*.sql

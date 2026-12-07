@@ -11,3 +11,6 @@ requires-python = ">=3.11"
 [tool.setuptools.packages.find]
 where = ["src"]
 namespaces = false
+
+[tool.setuptools.package-data]
+"baldurs_git.save_state" = ["mysql_schema.sql", "mysql_inventory.sql", "read_story.ps1"]

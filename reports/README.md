@@ -5,4 +5,4 @@ The [History Parser bulk probe](../src/baldurs_git/history_parser/README.md) can
 - `quest-state-saves.csv` contains one row per save with metadata, quest counts, and diagnostics.
 - `quest-state-steps.csv` contains one row per unlocked quest step per save.
 
-Git ignores the generated CSVs.
+Git ignores the generated CSVs and SQL import scripts in this directory. Import scripts can contain save data and local paths. Reusable, read-only queries belong in [examples](../examples/README.md).
