@@ -1,7 +1,22 @@
 # Baldur’s Git
 
-This repo is a bucket for Baldur’s Gate 3 ideas, notes, and experiments. Its two app ideas share a way to read a saved game and export its state.
+This is a very exploratory Baldur’s Gate 3 project. It started with a simple question about which save came just before the party acquired the Summon Golem Bell. Trying to answer it led to more ideas about what players might want to ask their saves, and showed how easily a query can spoil the game.
 
+The code is exploratory, and we’ve barely begun to explore what questions it might answer. A future query might ask “Where can I find a shield that gives +2 AC and grants Hunter’s Mark?” Answering that would combine several item properties with evidence from the player’s save.
+
+Before building an app beyond the prototype stage, the first step should be a thorough use-case exercise. It should establish what players want to ask, what evidence supports each answer, and how much information each query should reveal.
+
+## Spoilers and direct database access
+
+*Caveat usor.* A broad query for an Arrow of Roaring Thunder could reveal which living character is carrying one, giving away a pickpocketing opportunity the player hadn’t discovered. “Which vendor sells one?” or “Is there one on a corpse I can loot?” gives the search a scope the player actually wants. Quest and story records could likewise reveal plot details. We haven’t explored those spoilers yet.
+
+Non-developers should start with [Save Queries](src/baldurs_git/save_queries/README.md). Its first option is **Find item**, which searches the current party and lets you opt into other scopes. If it can’t answer a question, think carefully about what you’re willing to learn before querying the database directly.
+
+## Project components
+
+The apps share a way to read a saved game and export its state.
+
+- [Save Queries](src/baldurs_git/save_queries/README.md) is the player-facing menu for the latest imported save.
 - [History Parser](src/baldurs_git/history_parser/README.md) compares saves. Its next requirement is to reconstruct one tree per game from the collection of checkpoints.
 - [Clue Compiler](src/baldurs_git/clue_compiler/README.md) is a proposal for giving an AI enough context from one save to answer a player’s question at their chosen spoiler level.
 - [Save State](src/baldurs_git/save_state/README.md) reads saves and imports parsed data into MySQL. Use the [bulk import guide](src/baldurs_git/save_state/docs/mysql-bulk-import.md) to load a collection.
