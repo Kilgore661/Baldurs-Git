@@ -1,6 +1,10 @@
 # Save Queries
 
-Save Queries is a read-only player menu for the most recent dated save already imported into MySQL. **Find item** matches the full item name by default and ignores case. Prefix the search with `!` to match part of a name. Press Enter at the scope prompt to search only members of the current party, or enter the numbers of the additional scopes you want.
+Save Queries is a read-only player menu for the most recent dated save already imported into MySQL. Press Enter at the scope prompt to search only members of the current party, or enter the numbers of the additional scopes you want.
+
+## Exact and partial item names
+
+**Find item** matches the full item name by default and ignores case. Enter `water` to look for the item named Water. Put `!` before the search text to match part of a name. `!water` can also reveal an item called Water of Life if it appears in the selected scope. Even seeing an unfamiliar item name can be a spoiler, so partial matching is opt-in.
 
 Results show where an item was reported. Check the in-game inventory for quantities because the parser can undercount identical items.
 

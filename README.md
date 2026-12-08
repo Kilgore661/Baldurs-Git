@@ -10,7 +10,7 @@ Before building an app beyond the prototype stage, the first step should be a th
 
 *Caveat usor.* A broad query for an Arrow of Roaring Thunder could reveal which living character is carrying one, giving away a pickpocketing opportunity the player hadn’t discovered. “Which vendor sells one?” or “Is there one on a corpse I can loot?” gives the search a scope the player actually wants. Quest and story records could likewise reveal plot details. We haven’t explored those spoilers yet.
 
-Non-developers should start with [Save Queries](src/baldurs_git/save_queries/README.md). Its first option is **Find item**, which searches the current party and lets you opt into other scopes. If it can’t answer a question, think carefully about what you’re willing to learn before querying the database directly.
+Non-developers should start with [Save Queries](src/baldurs_git/save_queries/README.md). Its first option is **Find item**, which searches the current party and lets you opt into other scopes. It matches exact item names by default because a [partial search](src/baldurs_git/save_queries/README.md#exact-and-partial-item-names) can reveal items you didn’t know existed. If it can’t answer a question, think carefully about what you’re willing to learn before querying the database directly.
 
 ## Project components
 
