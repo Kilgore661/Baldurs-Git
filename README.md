@@ -4,7 +4,11 @@ This is a very exploratory Baldur’s Gate 3 project. It started with a simple q
 
 The code is exploratory, and we’ve barely begun to explore what questions it might answer. A future query might ask “Where can I find a shield that gives +2 AC and grants Hunter’s Mark?” Answering that would combine several item properties with evidence from the player’s save.
 
-Before building an app beyond the prototype stage, the first step should be a thorough use-case exercise. It should establish what players want to ask, what evidence supports each answer, and how much information each query should reveal.
+## Prototype approach
+
+The current code is a prototype. Early decisions such as using MySQL are provisional. They let us try real questions against saves and discover what players need and what the data can support.
+
+Before building an app beyond the prototype stage, start with a thorough use-case exercise. Establish what players want to ask, what evidence supports each answer, and how much information each query should reveal. Use those requirements to design the app before implementing it. If adapting the prototype would make that design awkward, keep what we learned and start the implementation afresh.
 
 ## Spoilers and direct database access
 
@@ -17,7 +21,7 @@ Non-developers should start with [Save Queries](src/baldurs_git/save_queries/REA
 The apps share a way to read a saved game and export its state.
 
 - [Save Queries](src/baldurs_git/save_queries/README.md) is the player-facing menu for the latest imported save.
-- [History Parser](src/baldurs_git/history_parser/README.md) compares saves. Its next requirement is to reconstruct one tree per game from the collection of checkpoints.
+- [History Parser](src/baldurs_git/history_parser/README.md) compares saves. Its next requirement is to reconstruct Aelwyn’s quest tree.
 - [Clue Compiler](src/baldurs_git/clue_compiler/README.md) is a proposal for giving an AI enough context from one save to answer a player’s question at their chosen spoiler level.
 - [Save State](src/baldurs_git/save_state/README.md) reads saves and imports parsed data into MySQL. Use the [bulk import guide](src/baldurs_git/save_state/docs/mysql-bulk-import.md) to load a collection.
 - [SQL examples](examples/README.md) find characters and items, compare companions, and order saves by time. [Reports](reports/README.md) holds generated files. [Old notes](old/README.md) holds other BG3 material.

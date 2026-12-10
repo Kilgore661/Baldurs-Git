@@ -1,6 +1,6 @@
 # Baldur’s Git handoff
 
-Save State imports a collection into MySQL. The [Save Queries prototype](src/baldurs_git/save_queries/README.md) provides a player-facing item search for the latest dated imported save. The [History Parser save forest](src/baldurs_git/history_parser/docs/save-forest-requirement.md) and [Clue Compiler](src/baldurs_git/clue_compiler/docs/proposal.md) are separate proposals that use the shared save data.
+Save State imports a collection into MySQL. The [Save Queries prototype](src/baldurs_git/save_queries/README.md) provides a player-facing item search for the latest dated imported save. [Aelwyn’s quest tree](src/baldurs_git/history_parser/docs/quest-tree-requirement.md) and the [Clue Compiler](src/baldurs_git/clue_compiler/docs/proposal.md) use the shared save data.
 
 ## Save Queries walkthrough
 
@@ -39,4 +39,4 @@ In the 7 December 2026 check, all 192 local saves matched imported rows by SHA-2
 
 ## History Parser next step
 
-Develop the History Parser requirement for reconstructing a forest from a collection of saves. Start with one controlled reload and test which already-parsed fields distinguish it from ordinary play. Keep uncertainty explicit when there are several plausible parents. The [Clue Compiler proposal](src/baldurs_git/clue_compiler/docs/proposal.md) remains a separate use of shared save data.
+Reconstruct Aelwyn’s quest tree. Start with one controlled reload and test which already-parsed fields distinguish it from ordinary play. Keep uncertainty explicit when there are several plausible parents.
