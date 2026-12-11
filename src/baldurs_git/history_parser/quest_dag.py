@@ -83,8 +83,8 @@ def build_quest_graph(checkpoints):
     return graph
 
 
-def write_dot(graph, output, main_name):
-    """Write the graph without imposing a timeline on its nodes."""
+def format_dot(graph, main_name):
+    """Format the graph without imposing a timeline on its nodes."""
     state_ids = {state: n for n, state in enumerate(graph.checkpoints, start=1)}
     lines = ["digraph quest_states {", "  rankdir=TB;", "  node [shape=box];",
              f"  label={json.dumps(f'{main_name}: quest states (dashed edges are inferred)', ensure_ascii=False)};"]
@@ -97,4 +97,4 @@ def write_dot(graph, output, main_name):
         style = "solid" if (source, target) in graph.consecutive else "dashed"
         delta = len(target) - len(source)
         lines.append(f'  n{state_ids[source]} -> n{state_ids[target]} [label="+{delta}", style={style}];')
-    output.write_text("\n".join(lines + ["}", ""]), encoding="utf-8")
+    return "\n".join(lines + ["}", ""])

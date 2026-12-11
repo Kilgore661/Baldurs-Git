@@ -4,17 +4,50 @@ import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
-from itertools import pairwise
+from itertools import count, pairwise
 from pathlib import Path
-from subprocess import TimeoutExpired
+import re
+import shutil
+from subprocess import run, TimeoutExpired
 import sys
 from xml.etree.ElementTree import ParseError
 
 from .probe_all_saves import DEFAULT_SAVE_ROOT, inspect_journal
-from .quest_dag import Checkpoint, build_quest_graph, write_dot
+from .quest_dag import Checkpoint, build_quest_graph, format_dot
 
 
 AELWYN_NAMES = {"aelwen", "aelwyn"}
+REPORTS_DIR = Path(__file__).resolve().parents[3] / "reports"
+
+
+def write_graphs(graph, main_name, output, dot):
+    dot_source = format_dot(graph, main_name).encode("utf-8")
+    rendered = run([dot, "-Tsvg"], input=dot_source, capture_output=True, timeout=60)
+    if rendered.returncode:
+        raise ValueError(rendered.stderr.decode("utf-8", errors="replace").strip()
+                         or f"Graphviz exited with code {rendered.returncode}")
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+    for number in count(1):
+        dot_path = output if number == 1 else output.with_name(f"{output.stem}-{number}{output.suffix}")
+        svg_path = dot_path.with_suffix(".svg")
+        try:
+            dot_file = dot_path.open("xb")
+        except FileExistsError:
+            continue
+        created = [dot_path]
+        try:
+            with dot_file, svg_path.open("xb") as svg_file:
+                created.append(svg_path)
+                dot_file.write(dot_source)
+                svg_file.write(rendered.stdout)
+        except OSError as error:
+            for path in created:
+                path.unlink()
+            if isinstance(error, FileExistsError):
+                continue
+            raise
+        return dot_path, svg_path
 
 
 def read_checkpoint(path, leaders):
@@ -88,12 +121,15 @@ def main():
     parser.add_argument("--main", default="Aelwyn", help="saved leader to include (default: Aelwyn)")
     parser.add_argument("--jobs", type=int, default=4, help="parallel save reads (default: 4)")
     parser.add_argument("--quest", metavar="Q_ID", help="also show changes for one internal quest ID")
-    parser.add_argument("--dot", type=Path, help="write the quest-state DAG as Graphviz DOT")
+    parser.add_argument("--dot", type=Path, help="base path for DOT and SVG (default: dated files under reports/)")
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("--jobs must be at least 1")
     if args.dot and args.dot.suffix.lower() != ".dot":
         parser.error("--dot must name a .dot file")
+    dot = shutil.which("dot")
+    if not dot:
+        parser.error("Graphviz dot is required to render the SVG. Add it to PATH and rerun.")
     root = (args.directory or DEFAULT_SAVE_ROOT).resolve()
     if not root.is_dir():
         parser.error(f"save directory does not exist: {root}")
@@ -136,12 +172,15 @@ def main():
     report_history(unique, graph, args.main)
     if args.quest:
         report_quest(unique, args.quest)
-    if args.dot:
-        try:
-            write_dot(graph, args.dot, args.main)
-        except OSError as error:
-            parser.exit(1, f"Could not write graph to {args.dot}: {error}\n")
-        print(f"Graph: {args.dot}")
+    leader_slug = re.sub(r"[^\w-]+", "-", main_key).strip("-") or "campaign"
+    timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H%M%S-%fZ")
+    output = args.dot or REPORTS_DIR / f"{leader_slug}-quest-dag-{timestamp}.dot"
+    try:
+        dot_path, svg_path = write_graphs(graph, args.main, output.absolute(), dot)
+    except (OSError, ValueError, TimeoutExpired) as error:
+        parser.exit(1, f"Could not export graph: {error}\n")
+    print(f"DOT: {dot_path}")
+    print(f"SVG: {svg_path}")
     return int(skipped > 0)
 
 

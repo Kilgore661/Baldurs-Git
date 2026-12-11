@@ -9,3 +9,5 @@ __pycache__/
 /quest-state-steps.csv
 /reports/*.csv
 /reports/*.sql
+/reports/*.dot
+/reports/*.svg
